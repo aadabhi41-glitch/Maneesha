@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maneesha, I have a question...</title>
+<style>
+body{
+  margin:0;
+  font-family:"Comic Sans MS", cursive, sans-serif;
+  background:linear-gradient(135deg,#3b0a57,#6a0dad,#b266ff);
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:#2b0033;
+}
+
+.container{
+  background:white;
+  padding:40px;
+  border-radius:22px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.35);
+  max-width:520px;
+}
+
+h1{
+  font-size:30px;
+  color:#6a0dad;
+}
+
+p{
+  font-size:18px;
+}
+
+.lyric{
+  margin-top:15px;
+  padding:10px;
+  background:#f3e6ff;
+  border-radius:12px;
+  font-style:italic;
+}
+
+button{
+  padding:12px 26px;
+  font-size:18px;
+  border:none;
+  border-radius:14px;
+  cursor:pointer;
+  margin:10px;
+  transition:0.15s;
+}
+
+#yes{
+  background:#7b2cbf;
+  color:white;
+}
+
+#yes:hover{
+  transform:scale(1.1);
+}
+
+#no{
+  background:#999;
+  color:white;
+  position:relative;
+}
+
+#result{
+  margin-top:20px;
+  font-size:20px;
+  font-weight:bold;
+  color:#4b0082;
+}
+
+.heart{
+  position:fixed;
+  font-size:20px;
+  animation:float 4s linear infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(0); opacity:1}
+  100%{transform:translateY(-800px); opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Hey Maneesha 👀</h1>
+
+<p>
+Important question incoming…<br><br>
+On a scale of 1 to loving BTS…<br>
+How much would you like being my girlfriend? 😌
+</p>
+
+<div class="lyric">
+너는 내 삶에 다시 뜬 햇빛<br>
+어린 시절 내 꿈들의 재림<br>
+모르겠어 이 감정이 뭔지
+</div>
+
+<br>
+
+<button id="yes" onclick="sayYes()">Yes obviously 💜</button>
+<button id="no" onmouseover="moveButton()">No 🙈</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+let difficulty = 1
+
+function sayYes(){
+
+  document.getElementById("result").innerHTML = "💜 YAY Maneesha! 💜<br><br>You just unlocked:<br>Unlimited memes + food dates + BTS discussions.<br><br>I'm officially the luckiest person now 😌";
+
+  for(let i=0;i<25;i++){
+    createHeart()
+  }
+}
+
+function moveButton(){
+
+  difficulty += 0.6
+
+  const button = document.getElementById("no")
+
+  const x = (Math.random()*400 - 200) * difficulty
+  const y = (Math.random()*300 - 150) * difficulty
+
+  button.style.transform = `translate(${x}px, ${y}px)`
+}
+
+function createHeart(){
+
+  const heart = document.createElement("div")
+  heart.className = "heart"
+  heart.innerHTML = "💜"
+
+  heart.style.left = Math.random()*100 + "vw"
+  heart.style.bottom = "0px"
+
+  document.body.appendChild(heart)
+
+  setTimeout(()=>{
+    heart.remove()
+  },4000)
+}
+
+</script>
+
+</body>
+</html>
